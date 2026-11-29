@@ -23,10 +23,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+
+      # Pin the runtime: the runner's preinstalled Node changes over time.
+      - uses: actions/setup-node@v5
+        with:
+          node-version: lts/*
 
       - name: Run tests
-        run: node --test test/
+        run: node --version && node --test test/*.test.mjs
 
       - name: Generate cards and animation from the GitHub API
         env:
@@ -35,7 +40,7 @@ jobs:
         run: node scripts/generate.mjs
 
       - name: Validate generated files
-        run: node --test test/
+        run: node --test test/*.test.mjs
 
       - name: Commit changes (if any)
         run: |

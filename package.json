@@ -7,6 +7,6 @@
   "scripts": {
     "generate": "node scripts/generate.mjs",
     "render": "node scripts/generate.mjs --offline",
-    "test": "node --test test/"
+    "test": "node --test test/*.test.mjs"
   }
 }
