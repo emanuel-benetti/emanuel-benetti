@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="214" viewBox="0 0 400 214" role="img" aria-labelledby="t d">
-<title id="t">Contribution calendar: 0 contributions in the last year</title>
-<desc id="d">Contribution calendar: 0 contributions in the last year</desc>
+<title id="t">Contribution calendar: 4 contributions in the last year</title>
+<desc id="d">Contribution calendar: 4 contributions in the last year</desc>
 <style>
 .sans{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif}
 .mono{font-family:ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace}
@@ -22,7 +22,7 @@
 <circle cx="382" cy="17" r="1.2" fill="#9aa0aa"/>
 <circle cx="382" cy="21" r="1.2" fill="#9aa0aa"/>
 </g>
-<text x="20" y="62" class="sans" font-size="13" fill="#e3e5e8"><tspan font-weight="600">0</tspan><tspan fill="#9aa0aa"> contributions in the last 22 weeks</tspan></text>
+<text x="20" y="62" class="sans" font-size="13" fill="#e3e5e8"><tspan font-weight="600">4</tspan><tspan fill="#9aa0aa"> contributions in the last 22 weeks</tspan></text>
 <text x="44" y="84" class="mono" font-size="10" fill="#9aa0aa">Jul</text>
 <text x="104" y="84" class="mono" font-size="10" fill="#9aa0aa">Aug</text>
 <text x="179" y="84" class="mono" font-size="10" fill="#9aa0aa">Sep</text>
@@ -178,7 +178,7 @@
 <rect x="344" y="152" width="12" height="12" rx="2" fill="#222529"><title>0 contributions on 2026-11-26</title></rect>
 <rect x="344" y="167" width="12" height="12" rx="2" fill="#222529"><title>0 contributions on 2026-11-27</title></rect>
 <rect x="344" y="182" width="12" height="12" rx="2" fill="#222529"><title>0 contributions on 2026-11-28</title></rect>
-<rect x="359" y="92" width="12" height="12" rx="2" fill="#222529"><title>0 contributions on 2026-11-29</title></rect>
+<rect x="359" y="92" width="12" height="12" rx="2" fill="#74b6ff"><title>4 contributions on 2026-11-29</title></rect>
 <text x="265" y="202" text-anchor="end" class="mono" font-size="10" fill="#5f6570">less</text>
 <rect x="271" y="192" width="12" height="12" rx="2" fill="#222529"/>
 <rect x="286" y="192" width="12" height="12" rx="2" fill="#163a66"/>

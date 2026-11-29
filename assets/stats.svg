@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 400 200" role="img" aria-labelledby="t d">
-<title id="t">GitHub stats: 1 public repos, 2 public commits, 0 contributions in the last 12 months, 4 in total</title>
-<desc id="d">GitHub stats: 1 public repos, 2 public commits, 0 contributions in the last 12 months, 4 in total</desc>
+<title id="t">GitHub stats: 1 public repos, 5 public commits, 4 contributions in the last 12 months, 8 in total</title>
+<desc id="d">GitHub stats: 1 public repos, 5 public commits, 4 contributions in the last 12 months, 8 in total</desc>
 <style>
 .sans{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif}
 .mono{font-family:ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace}
@@ -24,9 +24,9 @@
 </g>
 <text x="20" y="62" class="mono" font-size="13" xml:space="preserve"><tspan fill="#9bbbdc">#github-stats</tspan><tspan fill="#9aa0aa"> {</tspan></text>
 <text x="36" y="86" class="mono" font-size="13" xml:space="preserve"><tspan fill="#5db0d7">public-repos</tspan><tspan fill="#9aa0aa">: </tspan><tspan fill="#f29766">1</tspan><tspan fill="#9aa0aa">;</tspan></text><text x="382" y="86" text-anchor="end" class="mono" font-size="11" fill="#6a737d">/* public */</text>
-<text x="36" y="108" class="mono" font-size="13" xml:space="preserve"><tspan fill="#5db0d7">commits</tspan><tspan fill="#9aa0aa">: </tspan><tspan fill="#f29766">2</tspan><tspan fill="#9aa0aa">;</tspan></text><text x="382" y="108" text-anchor="end" class="mono" font-size="11" fill="#6a737d">/* public, all time */</text>
-<text x="36" y="130" class="mono" font-size="13" xml:space="preserve"><tspan fill="#5db0d7">contributions</tspan><tspan fill="#9aa0aa">: </tspan><tspan fill="#f29766">0</tspan><tspan fill="#9aa0aa">;</tspan></text><text x="382" y="130" text-anchor="end" class="mono" font-size="11" fill="#6a737d">/* last 12 months */</text>
-<text x="36" y="152" class="mono" font-size="13" xml:space="preserve"><tspan fill="#5db0d7">contributions-total</tspan><tspan fill="#9aa0aa">: </tspan><tspan fill="#f29766">4</tspan><tspan fill="#9aa0aa">;</tspan></text><text x="382" y="152" text-anchor="end" class="mono" font-size="11" fill="#6a737d">/* since 2024 */</text>
+<text x="36" y="108" class="mono" font-size="13" xml:space="preserve"><tspan fill="#5db0d7">commits</tspan><tspan fill="#9aa0aa">: </tspan><tspan fill="#f29766">5</tspan><tspan fill="#9aa0aa">;</tspan></text><text x="382" y="108" text-anchor="end" class="mono" font-size="11" fill="#6a737d">/* public, all time */</text>
+<text x="36" y="130" class="mono" font-size="13" xml:space="preserve"><tspan fill="#5db0d7">contributions</tspan><tspan fill="#9aa0aa">: </tspan><tspan fill="#f29766">4</tspan><tspan fill="#9aa0aa">;</tspan></text><text x="382" y="130" text-anchor="end" class="mono" font-size="11" fill="#6a737d">/* last 12 months */</text>
+<text x="36" y="152" class="mono" font-size="13" xml:space="preserve"><tspan fill="#5db0d7">contributions-total</tspan><tspan fill="#9aa0aa">: </tspan><tspan fill="#f29766">8</tspan><tspan fill="#9aa0aa">;</tspan></text><text x="382" y="152" text-anchor="end" class="mono" font-size="11" fill="#6a737d">/* since 2024 */</text>
 <text x="20" y="174" class="mono" font-size="13" fill="#9aa0aa">}</text>
 <text x="382" y="186" text-anchor="end" class="mono" font-size="10" fill="#5f6570">api.github.com · 2026-11-29</text>
 </svg>

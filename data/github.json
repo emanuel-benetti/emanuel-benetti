@@ -6,9 +6,9 @@
   "asOf": "2026-11-29",
   "stats": {
     "publicRepos": 1,
-    "publicCommits": 2,
-    "contributionsLastYear": 0,
-    "contributionsAllTime": 4,
+    "publicCommits": 5,
+    "contributionsLastYear": 4,
+    "contributionsAllTime": 8,
     "firstYear": 2024
   },
   "languages": {},
@@ -1836,9 +1836,9 @@
     },
     {
       "date": "2026-11-29",
-      "count": 0,
-      "level": 0
+      "count": 4,
+      "level": 4
     }
   ],
-  "calendarSource": "calendar-html"
+  "calendarSource": "graphql"
 }
