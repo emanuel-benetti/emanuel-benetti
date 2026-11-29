@@ -186,21 +186,37 @@ const BUILTIN_GLYPHS = {
     `<rect x="1" y="2" width="22" height="20" rx="3" fill="none" stroke="${c}" stroke-width="1.8"/><path d="M1 7h22" stroke="${c}" stroke-width="1.5"/><path d="M8.5 11l-3 3 3 3M15.5 11l3 3-3 3M13 10.5l-2 7" fill="none" stroke="${c}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>`,
 };
 
-/** Stack tile: icon in a rounded square + label. Dashed outline = still learning. */
-export function stackTile(item, icons) {
+/**
+ * Stack tile: icon in a rounded square + label. Dashed outline = still learning.
+ * Motion: the tile floats up and down while a glow in the brand colour grows
+ * beneath it; `index` staggers the phase so the grid moves like a wave.
+ */
+export function stackTile(item, icons, index = 0) {
   const W = 88;
-  const H = 92;
+  const H = 104;
   const glyph = BUILTIN_GLYPHS[item.icon]
     ? BUILTIN_GLYPHS[item.icon](item.color)
     : `<path d="${icons[item.icon]}" fill="${item.color}"/>`;
   const dash = item.learning ? ` stroke-dasharray="4 3"` : '';
-  const body = [
-    `<rect x="16.5" y="4.5" width="55" height="55" rx="12" fill="${color.panel}" stroke="${item.learning ? color.dim : color.border}"${dash}/>`,
-    `<g transform="translate(30 18) scale(1.1667)">${glyph}</g>`,
-    `<text x="${W / 2}" y="78" text-anchor="middle" class="mono" font-size="11" fill="${color.text}">${esc(item.label)}</text>`,
-    item.learning ? `<text x="${W / 2}" y="90" text-anchor="middle" class="mono" font-size="8.5" fill="${color.dim}">learning</text>` : '',
+  const delay = num(-index * 0.28, 2);
+  const css = [
+    '@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}',
+    '@keyframes gl{0%,100%{opacity:.18;transform:scaleX(.55)}50%{opacity:.85;transform:scaleX(1)}}',
+    `.fl{animation:fl 3.2s ease-in-out ${delay}s infinite}`,
+    `.gl{transform-box:fill-box;transform-origin:center;animation:gl 3.2s ease-in-out ${delay}s infinite}`,
+    REDUCED,
   ].join('\n');
-  return svgDoc({ width: W, height: H, title: `${item.label}${item.learning ? ' (learning)' : ''}`, body });
+  const body = [
+    `<defs><filter id="b" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="2.2"/></filter></defs>`,
+    `<ellipse class="gl" cx="44" cy="72" rx="22" ry="2.6" fill="${item.color}" opacity=".5" filter="url(#b)"/>`,
+    `<g class="fl">`,
+    `<rect x="16.5" y="8.5" width="55" height="55" rx="12" fill="${color.panel}" stroke="${item.learning ? color.dim : color.border}"${dash}/>`,
+    `<g transform="translate(30 22) scale(1.1667)">${glyph}</g>`,
+    `</g>`,
+    `<text x="${W / 2}" y="89" text-anchor="middle" class="mono" font-size="11" fill="${color.text}">${esc(item.label)}</text>`,
+    item.learning ? `<text x="${W / 2}" y="101" text-anchor="middle" class="mono" font-size="8.5" fill="${color.dim}">learning</text>` : '',
+  ].join('\n');
+  return svgDoc({ width: W, height: H, title: `${item.label}${item.learning ? ' (learning)' : ''}`, css, body });
 }
 
 // ------------------------------------------------------------- stats cards

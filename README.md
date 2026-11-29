@@ -13,7 +13,7 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/emanuel-benetti/emanuel-benetti/main/assets/terminal-compact.svg">
-  <img src="./assets/terminal.svg" width="100%" alt="Terminal card: Emanuel Benetti, student and aspiring developer focused on web development and cybersecurity. Stack: HTML, CSS, JavaScript; learning Node.js, Bash and PowerShell; exploring Linux and Kali Linux in a lab.">
+  <img src="./assets/terminal.svg" width="100%" alt="Terminal card with an ASCII dove: Emanuel Benetti, student and aspiring developer focused on web development and cybersecurity. Stack: HTML, CSS, JavaScript; learning Node.js, Bash and PowerShell; exploring Linux and Kali Linux in a lab.">
 </picture>
 
 I'm Emanuel, a student and aspiring developer from Mogi das Cruzes, Brazil. I'm learning web development with HTML, CSS and JavaScript (and exploring Node.js), and studying cybersecurity: taking things apart to understand how they work, and how they fail.
@@ -97,4 +97,4 @@ total 0
   <img src="./assets/pacman.svg" width="100%" alt="Pac-Man and four ghosts walking across the real GitHub contribution calendar">
 </picture>
 
-<p align="center"><sub>Stats, calendar and Pac-Man are generated daily from the GitHub API by <a href="./.github/workflows/update-profile.yml">a workflow in this repository</a>.</sub></p>
+<p align="center"><sub>Stats, calendar and Pac-Man are generated daily from the GitHub API by <a href="./.github/workflows/update-profile.yml">a workflow in this repository</a>.<br>Dove ASCII art adapted from <a href="https://commons.wikimedia.org/wiki/File:I_come_in_peace.jpg">“I come in peace”</a> by Prasan Shrestha, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</sub></p>

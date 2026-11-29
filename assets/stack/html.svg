@@ -1,13 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="88" height="92" viewBox="0 0 88 92" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="104" viewBox="0 0 88 104" role="img" aria-labelledby="t d">
 <title id="t">HTML</title>
 <desc id="d">HTML</desc>
 <style>
 .sans{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif}
 .mono{font-family:ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace}
-
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes gl{0%,100%{opacity:.18;transform:scaleX(.55)}50%{opacity:.85;transform:scaleX(1)}}
+.fl{animation:fl 3.2s ease-in-out 0s infinite}
+.gl{transform-box:fill-box;transform-origin:center;animation:gl 3.2s ease-in-out 0s infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
 </style>
-<rect x="16.5" y="4.5" width="55" height="55" rx="12" fill="#1c1e22" stroke="#2d3036"/>
-<g transform="translate(30 18) scale(1.1667)"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z" fill="#E34F26"/></g>
-<text x="44" y="78" text-anchor="middle" class="mono" font-size="11" fill="#e3e5e8">HTML</text>
+<defs><filter id="b" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="2.2"/></filter></defs>
+<ellipse class="gl" cx="44" cy="72" rx="22" ry="2.6" fill="#E34F26" opacity=".5" filter="url(#b)"/>
+<g class="fl">
+<rect x="16.5" y="8.5" width="55" height="55" rx="12" fill="#1c1e22" stroke="#2d3036"/>
+<g transform="translate(30 22) scale(1.1667)"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z" fill="#E34F26"/></g>
+</g>
+<text x="44" y="89" text-anchor="middle" class="mono" font-size="11" fill="#e3e5e8">HTML</text>
 
 </svg>

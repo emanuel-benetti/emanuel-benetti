@@ -15,7 +15,7 @@ import { fetchProfileData } from './lib/github.mjs';
 import { hero, heroCompact, socialChip, stackTile, statsCard, languagesCard, calendar } from './lib/cards.mjs';
 import { terminalCard } from './lib/terminal.mjs';
 import { ICONS } from './lib/icons.mjs';
-import { profile, ASCII_ART } from './profile.config.mjs';
+import { profile, ASCII_ART, ASCII_RAMP } from './profile.config.mjs';
 import { pacmanBoard } from './lib/pacman.mjs';
 import { projectsBlock, replaceBlock } from './lib/readme.mjs';
 
@@ -43,8 +43,8 @@ export function renderAll(data) {
   const out = {
     'assets/hero.svg': hero({ name, tagline: profile.tagline }),
     'assets/hero-compact.svg': heroCompact({ name, tagline: profile.tagline }),
-    'assets/terminal.svg': terminalCard(data, profile, ASCII_ART),
-    'assets/terminal-compact.svg': terminalCard(data, profile, ASCII_ART, { compact: true }),
+    'assets/terminal.svg': terminalCard(data, profile, ASCII_ART, { ramp: ASCII_RAMP }),
+    'assets/terminal-compact.svg': terminalCard(data, profile, ASCII_ART, { compact: true, ramp: ASCII_RAMP }),
     'assets/social-github.svg': socialChip('github', 'github'),
     'assets/social-instagram.svg': socialChip('instagram', 'instagram'),
     'assets/social-discord.svg': socialChip('discord', 'discord'),
@@ -57,7 +57,9 @@ export function renderAll(data) {
     'assets/pacman-static.svg': pacmanBoard(data, { animated: false }),
     'assets/pacman-compact-static.svg': pacmanBoard(data, { compact: true, animated: false }),
   };
-  for (const item of profile.stack) out[`assets/stack/${stackSlug(item.label)}.svg`] = stackTile(item, ICONS);
+  profile.stack.forEach((item, i) => {
+    out[`assets/stack/${stackSlug(item.label)}.svg`] = stackTile(item, ICONS, i);
+  });
   return out;
 }
 

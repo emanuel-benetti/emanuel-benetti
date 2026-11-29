@@ -12,6 +12,9 @@ const TYPE_S = 0.055; // per character
 const DELETE_S = 0.025;
 const HOLD_S = 1.9;
 const GAP_S = 0.35;
+const INTRO_ART_STEP = 0.022; // seconds between ASCII rows (top-down reveal)
+const INTRO_LINE_STEP = 0.08; // seconds between info lines
+const INTRO_LINE_START = 0.35;
 
 /** Wrap "Key: value" into lines of at most `max` columns, indenting continuations. */
 export function wrapEntry(key, value, max) {
@@ -58,7 +61,7 @@ export function typingTimeline(phrases) {
   return { slots: out, total: t };
 }
 
-export function terminalCard(data, profile, art, { compact = false } = {}) {
+export function terminalCard(data, profile, art, { compact = false, ramp = '' } = {}) {
   const W = compact ? 420 : 840;
   const bar = 34;
   const artLines = trimArt(art);
@@ -92,9 +95,17 @@ export function terminalCard(data, profile, art, { compact = false } = {}) {
   const pct = (s) => num((s / total) * 100, 3);
   const promptPrefix = '└─$ ';
   const phraseX = 22 + promptPrefix.length * P.cw;
+  // Opening: everything drops in from the top, row by row, once. Typing starts after.
+  const artRows = artLines.length;
+  const infoCount = lines.length + 3; // title, lines, swatches, prompt
+  const introEnd = Math.max(artRows * INTRO_ART_STEP, INTRO_LINE_START + infoCount * INTRO_LINE_STEP) + 0.5;
+  const d = (sec) => ` style="animation-delay:${num(sec, 3)}s"`;
   const css = [
     `.cur{animation:blink 1s steps(1) infinite}`,
     `@keyframes blink{50%{opacity:0}}`,
+    `@keyframes drop{from{opacity:0;transform:translateY(-9px)}to{opacity:1;transform:translateY(0)}}`,
+    `.in{animation:drop .45s cubic-bezier(.2,.7,.3,1) both}`,
+    `.art text{white-space:pre}`,
   ];
   slots.forEach((s, i) => {
     const w = num(s.n * P.cw);
@@ -110,8 +121,8 @@ export function terminalCard(data, profile, art, { compact = false } = {}) {
       `@keyframes c${i}{0%,${pct(s.start)}%{transform:translateX(0);animation-timing-function:steps(${s.n},end)}` +
         `${pct(s.typed)}%,${pct(s.held)}%{transform:translateX(${w}px);animation-timing-function:steps(${s.n},end)}` +
         `${pct(s.deleted)}%,100%{transform:translateX(0)}}`,
-      `.v${i}{animation:v${i} ${num(total, 3)}s linear infinite}`,
-      `.c${i}{animation:c${i} ${num(total, 3)}s linear infinite}`,
+      `.v${i}{animation:v${i} ${num(total, 3)}s linear ${num(introEnd, 3)}s infinite backwards}`,
+      `.c${i}{animation:c${i} ${num(total, 3)}s linear ${num(introEnd, 3)}s infinite backwards}`,
     );
   });
   css.push('@media (prefers-reduced-motion: reduce){*{animation:none!important}}');
@@ -130,37 +141,38 @@ export function terminalCard(data, profile, art, { compact = false } = {}) {
   );
 
   // ASCII art, each line pinned to the grid so every font lines up.
-  b.push(`<g class="mono" font-size="${A.fs}" fill="${color.attr}" xml:space="preserve">`);
+  b.push(`<g class="mono art" font-size="${A.fs}" fill="${color.attr}" xml:space="preserve">`);
   artLines.forEach((line, r) => {
     const lead = line.length - line.trimStart().length;
     const body = line.trimStart();
     if (!body) return;
-    b.push(`<text x="${num(artX + lead * A.cw)}" y="${num(artY + (r + 1) * A.lh)}" textLength="${num(body.length * A.cw)}" lengthAdjust="spacingAndGlyphs">${esc(body)}</text>`);
+    b.push(`<text class="in" xml:space="preserve"${d(r * INTRO_ART_STEP)} x="${num(artX + lead * A.cw)}" y="${num(artY + (r + 1) * A.lh)}" textLength="${num(body.length * A.cw)}" lengthAdjust="spacingAndGlyphs">${toneSpans(body, ramp)}</text>`);
   });
   b.push(`</g>`);
 
   // Info column
   const user = `${profile.handle}@github`;
   b.push(
-    `<text x="${infoX}" y="${titleY}" class="mono" font-size="${I.fs + 3}" font-weight="700" fill="${color.accent}">${esc(user)}</text>`,
-    `<rect x="${infoX}" y="${titleY + 8}" width="${num(user.length * (I.fs + 3) * 0.6)}" height="1.5" fill="${color.accent}"/>`,
+    `<text${d(INTRO_LINE_START)} x="${infoX}" y="${titleY}" class="mono in" font-size="${I.fs + 3}" font-weight="700" fill="${color.accent}">${esc(user)}</text>`,
+    `<rect class="in"${d(INTRO_LINE_START)} x="${infoX}" y="${titleY + 8}" width="${num(user.length * (I.fs + 3) * 0.6)}" height="1.5" fill="${color.accent}"/>`,
   );
   lines.forEach((l, i) => {
     const y = firstLineY + i * I.lh;
     const x = infoX + (l.indent ? (l.indent + 0) * I.cw : 0);
     const key = l.key ? `<tspan fill="${color.text}" font-weight="700">${esc(l.key)}</tspan><tspan fill="${color.muted}">: </tspan>` : '';
     const isLive = l.key.startsWith('GitHub.') || (!l.key && lines.slice(0, i).reverse().find((p) => p.key)?.key.startsWith('GitHub.'));
-    b.push(`<text x="${num(x)}" y="${y}" class="mono" font-size="${I.fs}" xml:space="preserve">${key}<tspan fill="${isLive ? color.value : color.tag}">${esc(l.value)}</tspan></text>`);
+    b.push(`<text${d(INTRO_LINE_START + (i + 1) * INTRO_LINE_STEP)} x="${num(x)}" y="${y}" class="mono in" font-size="${I.fs}" xml:space="preserve">${key}<tspan fill="${isLive ? color.value : color.tag}">${esc(l.value)}</tspan></text>`);
   });
 
   // Palette strip (neofetch style) from the profile's own colours.
   const sw = [levels[0], pal.ghosts[0], color.string, pal.body, color.accent, '#a98bff', pal.ghosts[2], color.text];
-  sw.forEach((c, i) => b.push(`<rect x="${infoX + i * 20}" y="${swatchY}" width="14" height="14" rx="2" fill="${c}"${i === 0 ? ` stroke="${color.border}"` : ''}/>`));
+  const swDelay = INTRO_LINE_START + (lines.length + 1) * INTRO_LINE_STEP;
+  sw.forEach((c, i) => b.push(`<rect class="in"${d(swDelay + i * 0.04)} x="${infoX + i * 20}" y="${swatchY}" width="14" height="14" rx="2" fill="${c}"${i === 0 ? ` stroke="${color.border}"` : ''}/>`));
 
   // Prompt
   b.push(
-    `<text x="22" y="${promptY}" class="mono" font-size="${P.fs - 1}" xml:space="preserve"><tspan fill="${color.accent}">┌──(</tspan><tspan fill="${color.tag}" font-weight="700">${esc(user)}</tspan><tspan fill="${color.accent}">)-[</tspan><tspan fill="${color.text}">~</tspan><tspan fill="${color.accent}">]</tspan></text>`,
-    `<text x="22" y="${promptY + 22}" class="mono" font-size="${P.fs}" fill="${color.accent}" xml:space="preserve">${esc(promptPrefix)}</text>`,
+    `<text${d(swDelay + 0.2)} x="22" y="${promptY}" class="mono in" font-size="${P.fs - 1}" xml:space="preserve"><tspan fill="${color.accent}">┌──(</tspan><tspan fill="${color.tag}" font-weight="700">${esc(user)}</tspan><tspan fill="${color.accent}">)-[</tspan><tspan fill="${color.text}">~</tspan><tspan fill="${color.accent}">]</tspan></text>`,
+    `<text${d(swDelay + 0.28)} x="22" y="${promptY + 22}" class="mono in" font-size="${P.fs}" fill="${color.accent}" xml:space="preserve">${esc(promptPrefix)}</text>`,
   );
   const py = promptY + 22;
   profile.phrases.forEach((phrase, i) => {
@@ -187,6 +199,35 @@ export function terminalCard(data, profile, art, { compact = false } = {}) {
     css: css.join('\n'),
     body: b.join('\n'),
   });
+}
+
+const TONES = [0.3, 0.5, 0.7, 0.88, 1];
+
+/** Split a line of art into runs of equal brightness (tspans with fill-opacity). */
+export function toneSpans(line, ramp) {
+  if (!ramp) return esc(line);
+  const level = (ch) => {
+    const i = ramp.indexOf(ch);
+    return i <= 0 ? (ch === ' ' ? -1 : TONES.length - 1) : Math.round((i / (ramp.length - 1)) * (TONES.length - 1));
+  };
+  let out = '';
+  let run = '';
+  let cur = null;
+  const flush = () => {
+    if (!run) return;
+    out += cur < 0 ? esc(run) : `<tspan fill-opacity="${TONES[cur]}">${esc(run)}</tspan>`;
+    run = '';
+  };
+  for (const ch of line) {
+    const l = level(ch);
+    if (l !== cur) {
+      flush();
+      cur = l;
+    }
+    run += ch;
+  }
+  flush();
+  return out;
 }
 
 function trimArt(art) {
