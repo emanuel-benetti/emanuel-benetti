@@ -1,0 +1,12 @@
+{
+  "name": "emanuel-benetti-profile",
+  "private": true,
+  "type": "module",
+  "description": "Generator for the GitHub profile README cards and Pac-Man animation. No dependencies.",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "render": "node scripts/generate.mjs --offline",
+    "test": "node --test test/"
+  }
+}

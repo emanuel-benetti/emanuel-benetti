@@ -1,0 +1,54 @@
+name: Update profile
+
+on:
+  schedule:
+    - cron: '17 3 * * *' # daily, 03:17 UTC (off the hour to avoid queue spikes)
+  workflow_dispatch: # manual run from the Actions tab
+  push:
+    branches: [main]
+    paths: # only when the generator itself changes; generated assets never retrigger
+      - 'scripts/**'
+      - 'test/**'
+      - '.github/workflows/update-profile.yml'
+
+permissions:
+  contents: write # commit the regenerated SVGs; nothing else
+
+concurrency:
+  group: update-profile
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run tests
+        run: node --test test/
+
+      - name: Generate cards and animation from the GitHub API
+        env:
+          # Built-in, short-lived token. Used only for api.github.com requests.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/generate.mjs
+
+      - name: Validate generated files
+        run: node --test test/
+
+      - name: Commit changes (if any)
+        run: |
+          # porcelain also catches new (untracked) files, unlike `git diff --quiet`
+          if [ -z "$(git status --porcelain -- assets data README.md)" ]; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets data README.md
+          git commit -m 'chore: update profile stats and animation [skip ci]'
+          git pull --rebase --autostash
+          git push
+          # Pushes made with GITHUB_TOKEN never trigger other workflow runs,
+          # and the push filter above ignores assets/data, so there is no loop.

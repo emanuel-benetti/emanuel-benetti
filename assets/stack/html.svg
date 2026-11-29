@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="92" viewBox="0 0 88 92" role="img" aria-labelledby="t d">
+<title id="t">HTML</title>
+<desc id="d">HTML</desc>
+<style>
+.sans{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif}
+.mono{font-family:ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace}
+
+</style>
+<rect x="16.5" y="4.5" width="55" height="55" rx="12" fill="#1c1e22" stroke="#2d3036"/>
+<g transform="translate(30 18) scale(1.1667)"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z" fill="#E34F26"/></g>
+<text x="44" y="78" text-anchor="middle" class="mono" font-size="11" fill="#e3e5e8">HTML</text>
+
+</svg>
