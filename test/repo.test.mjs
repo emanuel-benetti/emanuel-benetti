@@ -15,7 +15,7 @@ const svgs = [
 ];
 
 test('every SVG is well-formed and safe for GitHub <img> rendering', async () => {
-  assert.ok(svgs.length >= 27);
+  assert.ok(svgs.length >= 26);
   for (const f of svgs) {
     const s = await read(`assets/${f}`);
     assert.doesNotThrow(() => checkXml(s), f);
@@ -41,6 +41,8 @@ test('README: exact social links', async () => {
   ]) {
     assert.ok(md.includes(`<a href="${url}">`), url);
   }
+  // never publish an email address
+  assert.doesNotMatch(md, /mailto:|@gmail.com/i);
   // no leftovers from the old README
   assert.doesNotMatch(md, /instagram\.com\/emanuelbenetti0205|discord\.gg\/|github-readme-stats/);
 });

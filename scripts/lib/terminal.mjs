@@ -7,6 +7,10 @@
 
 import { color, levels, pacman as pal } from './theme.mjs';
 import { esc, num, formatInt, svgDoc } from './svg.mjs';
+import { globeFrames } from './globe.mjs';
+
+const GLOBE_FRAMES = 30;
+const GLOBE_SECONDS = 7.5; // one full turn
 
 const TYPE_S = 0.055; // per character
 const DELETE_S = 0.025;
@@ -34,7 +38,10 @@ export function wrapEntry(key, value, max) {
   return lines.map((l, i) => (i === 0 ? { key, value: l } : { key: '', value: l, indent: 2 }));
 }
 
-function liveEntries(data) {
+/** Live GitHub lines; hidden while the account is inactive (see profile.githubStats). */
+export function liveEntries(data, profile = {}) {
+  const mode = profile.githubStats ?? 'auto';
+  if (mode === 'never' || (mode === 'auto' && !(data.stats.contributionsLastYear > 0))) return [];
   const s = data.stats;
   const langs = Object.entries(data.languages || {}).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([l]) => l.toLowerCase());
   return [
@@ -64,11 +71,16 @@ export function typingTimeline(phrases) {
 export function terminalCard(data, profile, art, { compact = false, ramp = '' } = {}) {
   const W = compact ? 420 : 840;
   const bar = 34;
-  const artLines = trimArt(art);
+  // `art` is either an array of text lines or { globe: mask } for the rotating Earth.
+  const isGlobe = Boolean(art && art.globe);
+  const A = isGlobe
+    ? compact ? { fs: 8, cw: 4.8, lh: 8.8 } : { fs: 10, cw: 6, lh: 11 }
+    : compact ? { fs: 5.4, cw: 3.24, lh: 5.9 } : { fs: 6, cw: 3.6, lh: 6.6 };
+  const globe = isGlobe ? globeFrames(art.globe, { cols: 50, cw: A.cw, lh: A.lh, frames: GLOBE_FRAMES }) : null;
+  const artLines = isGlobe ? globe.frames[0].chars : trimArt(art);
   const artCols = Math.max(...artLines.map((l) => l.length));
 
   // ---- geometry
-  const A = compact ? { fs: 5.4, cw: 3.24, lh: 5.9 } : { fs: 6, cw: 3.6, lh: 6.6 };
   const I = compact ? { fs: 11, cw: 6.6, lh: 18 } : { fs: 12, cw: 7.2, lh: 20 };
   const P = compact ? { fs: 11.5, cw: 6.9 } : { fs: 13, cw: 7.8 };
   const artW = artCols * A.cw;
@@ -79,7 +91,7 @@ export function terminalCard(data, profile, art, { compact = false, ramp = '' } 
   const infoTop = compact ? artY + artH + 34 : bar + 40;
   const maxCols = Math.floor((W - infoX - 18) / I.cw);
 
-  const entries = [...profile.info, ...liveEntries(data)];
+  const entries = [...profile.info, ...liveEntries(data, profile)];
   const lines = entries.flatMap(([k, v]) => wrapEntry(k, v, maxCols));
 
   const titleY = infoTop;
@@ -107,6 +119,15 @@ export function terminalCard(data, profile, art, { compact = false, ramp = '' } 
     `.in{animation:drop .45s cubic-bezier(.2,.7,.3,1) both}`,
     `.art text{white-space:pre}`,
   ];
+  if (isGlobe) {
+    const step = num(100 / GLOBE_FRAMES, 3);
+    css.push(
+      `@keyframes gf{0%,${step}%{opacity:1}${num(Number(step) + 0.001, 3)}%,100%{opacity:0}}`,
+      `.gf{opacity:0;animation:gf ${GLOBE_SECONDS}s step-end infinite}`,
+      `.gf0{opacity:1}`,
+      `.L{fill:${color.string}}.l{fill:#6f8f4e}.O{fill:${color.accent};fill-opacity:.75}.o{fill:#2c4f82}`,
+    );
+  }
   slots.forEach((s, i) => {
     const w = num(s.n * P.cw);
     // Hard on/off switches (paired keyframes), never a fade between phrases.
@@ -140,15 +161,16 @@ export function terminalCard(data, profile, art, { compact = false, ramp = '' } 
     `</g>`,
   );
 
+  if (isGlobe) b.push(renderGlobe(globe, { x: artX, y: artY, A }));
   // ASCII art, each line pinned to the grid so every font lines up.
-  b.push(`<g class="mono art" font-size="${A.fs}" fill="${color.attr}" xml:space="preserve">`);
-  artLines.forEach((line, r) => {
+  if (!isGlobe) b.push(`<g class="mono art" font-size="${A.fs}" fill="${color.attr}" xml:space="preserve">`);
+  if (!isGlobe) artLines.forEach((line, r) => {
     const lead = line.length - line.trimStart().length;
     const body = line.trimStart();
     if (!body) return;
     b.push(`<text class="in" xml:space="preserve"${d(r * INTRO_ART_STEP)} x="${num(artX + lead * A.cw)}" y="${num(artY + (r + 1) * A.lh)}" textLength="${num(body.length * A.cw)}" lengthAdjust="spacingAndGlyphs">${toneSpans(body, ramp)}</text>`);
   });
-  b.push(`</g>`);
+  if (!isGlobe) b.push(`</g>`);
 
   // Info column
   const user = `${profile.handle}@github`;
@@ -195,7 +217,7 @@ export function terminalCard(data, profile, art, { compact = false, ramp = '' } 
     width: W,
     height: H,
     title: `${profile.name} — terminal profile card`,
-    desc: [...profile.info, ...liveEntries(data)].map(([k, v]) => `${k}: ${Array.isArray(v) ? v.join(', ') : v}`).join('. '),
+    desc: [...profile.info, ...liveEntries(data, profile)].map(([k, v]) => `${k}: ${Array.isArray(v) ? v.join(', ') : v}`).join('. '),
     css: css.join('\n'),
     body: b.join('\n'),
   });
@@ -228,6 +250,42 @@ export function toneSpans(line, ramp) {
   }
   flush();
   return out;
+}
+
+/** Rotating Earth: one group per frame, shown in turn by a shared step keyframe. */
+function renderGlobe(globe, { x, y, A }) {
+  const dt = GLOBE_SECONDS / globe.frames.length;
+  const R = (globe.cols * A.cw) / 2;
+  const cx = x + R;
+  const cy = y + (globe.rows * A.lh) / 2 + A.lh * 0.25;
+  const out = [
+    `<g class="in">`,
+    `<circle cx="${num(cx)}" cy="${num(cy)}" r="${num(R + 4)}" fill="none" stroke="${color.accent}" stroke-opacity=".18" stroke-width="6"/>`,
+    `<circle cx="${num(cx)}" cy="${num(cy)}" r="${num(R + 1.5)}" fill="none" stroke="${color.accent}" stroke-opacity=".35"/>`,
+    `<g class="mono art" font-size="${A.fs}">`,
+  ];
+  globe.frames.forEach((frame, k) => {
+    out.push(`<g class="gf${k === 0 ? ' gf0' : ''}"${k ? ` style="animation-delay:${num(k * dt, 3)}s"` : ''}>`);
+    frame.chars.forEach((line, r) => {
+      const lead = line.length - line.trimStart().length;
+      const body = line.trimEnd().slice(lead);
+      if (!body) return;
+      const cls = frame.classes[r].slice(lead, lead + body.length);
+      let spans = '';
+      let i = 0;
+      while (i < body.length) {
+        let j = i;
+        while (j < body.length && cls[j] === cls[i]) j++;
+        const run = esc(body.slice(i, j));
+        spans += cls[i] === ' ' ? run : `<tspan class="${cls[i]}">${run}</tspan>`;
+        i = j;
+      }
+      out.push(`<text xml:space="preserve" x="${num(x + lead * A.cw)}" y="${num(y + (r + 1) * A.lh)}" textLength="${num(body.length * A.cw)}" lengthAdjust="spacingAndGlyphs">${spans}</text>`);
+    });
+    out.push('</g>');
+  });
+  out.push('</g>', '</g>');
+  return out.join('\n');
 }
 
 function trimArt(art) {

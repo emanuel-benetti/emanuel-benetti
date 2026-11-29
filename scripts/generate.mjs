@@ -12,10 +12,12 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { fetchProfileData } from './lib/github.mjs';
-import { hero, heroCompact, socialChip, stackTile, statsCard, languagesCard, calendar } from './lib/cards.mjs';
+import { socialChip, stackTile, statsCard, languagesCard, calendar } from './lib/cards.mjs';
 import { terminalCard } from './lib/terminal.mjs';
 import { ICONS } from './lib/icons.mjs';
-import { profile, ASCII_ART, ASCII_RAMP } from './profile.config.mjs';
+import { profile } from './profile.config.mjs';
+import { parseMask } from './lib/globe.mjs';
+import { readFileSync } from 'node:fs';
 import { pacmanBoard } from './lib/pacman.mjs';
 import { projectsBlock, replaceBlock } from './lib/readme.mjs';
 
@@ -30,7 +32,8 @@ export function stackSlug(label) {
 export function stackBlock() {
   const tile = (i) => `  <img src="./assets/stack/${stackSlug(i.label)}.svg" width="88" alt="${i.label}${i.learning ? ' (learning)' : ''}">`;
   const rows = [];
-  for (let k = 0; k < profile.stack.length; k += 6) rows.push(profile.stack.slice(k, k + 6));
+  const perRow = Math.ceil(profile.stack.length / Math.ceil(profile.stack.length / 7)); // balanced rows, max 7
+  for (let k = 0; k < profile.stack.length; k += perRow) rows.push(profile.stack.slice(k, k + perRow));
   const html = rows.map((r) => `<p align="center">\n${r.map(tile).join('\n')}\n</p>`).join('\n');
   const legend = profile.stack.some((i) => i.learning)
     ? '\n<p align="center"><sub>Dashed outline = currently learning / exploring.</sub></p>'
@@ -38,13 +41,12 @@ export function stackBlock() {
   return `${html}${legend}`;
 }
 
+const WORLD = parseMask(readFileSync(new URL('../data/world-mask.txt', import.meta.url), 'utf8'));
+
 export function renderAll(data) {
-  const name = profile.name || data.name;
   const out = {
-    'assets/hero.svg': hero({ name, tagline: profile.tagline }),
-    'assets/hero-compact.svg': heroCompact({ name, tagline: profile.tagline }),
-    'assets/terminal.svg': terminalCard(data, profile, ASCII_ART, { ramp: ASCII_RAMP }),
-    'assets/terminal-compact.svg': terminalCard(data, profile, ASCII_ART, { compact: true, ramp: ASCII_RAMP }),
+    'assets/terminal.svg': terminalCard(data, profile, { globe: WORLD }),
+    'assets/terminal-compact.svg': terminalCard(data, profile, { globe: WORLD }, { compact: true }),
     'assets/social-github.svg': socialChip('github', 'github'),
     'assets/social-instagram.svg': socialChip('instagram', 'instagram'),
     'assets/social-discord.svg': socialChip('discord', 'discord'),

@@ -4,139 +4,6 @@ import { toGrid } from './grid.mjs';
 
 const REDUCED = '@media (prefers-reduced-motion: reduce){*{animation:none!important}}';
 
-// ---------------------------------------------------------------- helpers
-
-/** Syntax-coloured DevTools DOM line: <tag attr="value">text</tag> */
-function domLine({ x, y, size, tag, attrs = [], text = '', close = true, suffix = '' }) {
-  const t = (s, c) => `<tspan fill="${c}">${esc(s)}</tspan>`;
-  let s = t('<', color.muted) + t(tag, color.tag);
-  for (const [k, v] of attrs) s += ' ' + t(k, color.attr) + t('="', color.muted) + t(v, color.value) + t('"', color.muted);
-  s += t('>', color.muted);
-  if (text) s += t(text, color.text);
-  if (close) s += t('</', color.muted) + t(tag, color.tag) + t('>', color.muted);
-  if (suffix) s += t(suffix, color.dim);
-  return `<text x="${x}" y="${y}" class="mono" font-size="${size}" xml:space="preserve">${s}</text>`;
-}
-
-/** Inspect-element overlay: margin / padding / content boxes around a rect. */
-function inspectOverlay({ x, y, w, h, pad, margin }) {
-  // Rings (evenodd) so the layers never stack: content stays pure DevTools blue.
-  const box = (i) => `M${x - i} ${y - i}h${w + 2 * i}v${h + 2 * i}h${-(w + 2 * i)}Z`;
-  return [
-    `<path fill-rule="evenodd" d="${box(pad + margin)}${box(pad)}" fill="${color.hlMargin}"/>`,
-    `<path fill-rule="evenodd" d="${box(pad)}${box(0)}" fill="${color.hlPadding}"/>`,
-    `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${color.hlContent}"/>`,
-  ].join('\n');
-}
-
-function tooltip({ x, y, label, size }) {
-  const w = 7 * (label[0].length + label[1].length) + 30;
-  return [
-    `<rect x="${x}" y="${y}" width="${w}" height="20" rx="3" fill="#0f1012" stroke="${color.border}"/>`,
-    `<path d="M${x + 12} ${y + 20} l5 5 l5 -5 Z" fill="#0f1012"/>`,
-    `<text x="${x + 9}" y="${y + 14}" class="mono" font-size="11" xml:space="preserve"><tspan fill="${color.tag}">${esc(label[0])}</tspan><tspan fill="${color.muted}">  ${esc(label[1])}</tspan></text>`,
-  ].join('\n');
-}
-
-// ------------------------------------------------------------------- hero
-
-const HERO_CSS = `
-.caret{animation:blink 1.1s steps(1) infinite}
-.reveal{animation:reveal .9s ease-out .15s both}
-@keyframes blink{50%{opacity:0}}
-@keyframes reveal{from{opacity:0}to{opacity:1}}
-${REDUCED}`;
-
-export function hero({ name, tagline }) {
-  const [before, after] = splitTagline(tagline);
-  const W = 840;
-  const H = 300;
-  const nameBox = { x: 56, y: 86, w: 392, h: 54 };
-  const body = [
-    `<defs><clipPath id="clip"><rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="10"/></clipPath></defs>`,
-    frame(W, H),
-    `<g clip-path="url(#clip)">`,
-    tabStrip(W, [{ label: 'Elements', active: true }, { label: 'Console' }, { label: 'Sources' }, { label: 'Network' }, { label: 'Security' }]),
-    // inspected "page"
-    `<rect x="0" y="35" width="${W}" height="188" fill="${color.bg}"/>`,
-    `<g class="reveal">`,
-    inspectOverlay({ ...nameBox, pad: 8, margin: 8 }),
-    tooltip({ x: 40, y: 42, label: ['h1.name', `${nameBox.w} × ${nameBox.h}`] }),
-    `</g>`,
-    `<text x="${nameBox.x}" y="128" class="sans" font-size="46" font-weight="700" fill="${color.text}" textLength="${nameBox.w}" lengthAdjust="spacingAndGlyphs">${esc(name)}</text>`,
-    `<text x="56" y="184" class="sans" font-size="19" fill="${color.muted}" textLength="480" lengthAdjust="spacingAndGlyphs">${esc(before)}<tspan fill="${color.accent}">${esc(after)}</tspan></text>`,
-    `<rect class="caret" x="541" y="168" width="2" height="20" fill="${color.accent}"/>`,
-    boxModel(596, 62),
-    // Elements tree pane
-    `<rect x="0" y="223" width="${W}" height="${H - 223}" fill="${color.panel}"/>`,
-    `<line x1="0" y1="223.5" x2="${W}" y2="223.5" stroke="${color.border}"/>`,
-    `<text x="18" y="245" class="mono" font-size="12" fill="${color.dim}">▾</text>`,
-    domLine({ x: 32, y: 245, size: 12, tag: 'main', attrs: [['class', 'profile']], close: false }),
-    `<rect x="0" y="253" width="${W}" height="20" fill="${color.accentSoft}"/>`,
-    `<rect x="0" y="253" width="2" height="20" fill="${color.accent}"/>`,
-    domLine({ x: 50, y: 267, size: 12, tag: 'h1', attrs: [['class', 'name']], text: name, suffix: ' == $0' }),
-    domLine({ x: 50, y: 289, size: 12, tag: 'p', attrs: [['class', 'tagline']], text: '…' }),
-    `</g>`,
-    `<rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="10" fill="none" stroke="${color.border}"/>`,
-  ].join('\n');
-  return svgDoc({ width: W, height: H, title: `${name} — ${tagline}`, css: HERO_CSS, body });
-}
-
-export function heroCompact({ name, tagline }) {
-  const [before, after] = splitTagline(tagline);
-  const W = 420;
-  const H = 290;
-  const nameBox = { x: 28, y: 90, w: 292, h: 40 };
-  const body = [
-    `<defs><clipPath id="clip"><rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="10"/></clipPath></defs>`,
-    frame(W, H),
-    `<g clip-path="url(#clip)">`,
-    tabStrip(W, [{ label: 'Elements', active: true }, { label: 'Console' }, { label: 'Security' }]),
-    `<g class="reveal">`,
-    inspectOverlay({ ...nameBox, pad: 6, margin: 6 }),
-    tooltip({ x: 16, y: 46, label: ['h1.name', `${nameBox.w} × ${nameBox.h}`] }),
-    `</g>`,
-    `<text x="${nameBox.x}" y="121" class="sans" font-size="34" font-weight="700" fill="${color.text}" textLength="${nameBox.w}" lengthAdjust="spacingAndGlyphs">${esc(name)}</text>`,
-    `<text x="28" y="170" class="sans" font-size="17" fill="${color.muted}">${esc(before.trim())}</text>`,
-    `<text x="28" y="194" class="sans" font-size="17" fill="${color.accent}" textLength="160" lengthAdjust="spacingAndGlyphs">${esc(after)}</text>`,
-    `<rect class="caret" x="193" y="179" width="2" height="18" fill="${color.accent}"/>`,
-    `<rect x="0" y="216" width="${W}" height="${H - 216}" fill="${color.panel}"/>`,
-    `<line x1="0" y1="216.5" x2="${W}" y2="216.5" stroke="${color.border}"/>`,
-    `<rect x="0" y="228" width="${W}" height="20" fill="${color.accentSoft}"/>`,
-    `<rect x="0" y="228" width="2" height="20" fill="${color.accent}"/>`,
-    domLine({ x: 18, y: 242, size: 11, tag: 'h1', attrs: [['class', 'name']], text: '…', suffix: ' == $0' }),
-    domLine({ x: 18, y: 270, size: 11, tag: 'p', attrs: [['class', 'tagline']], text: '…' }),
-    `</g>`,
-    `<rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="10" fill="none" stroke="${color.border}"/>`,
-  ].join('\n');
-  return svgDoc({ width: W, height: H, title: `${name} — ${tagline}`, css: HERO_CSS, body });
-}
-
-/** "Learning how things are built, and how they break." -> [head, "and how they break."] */
-function splitTagline(tagline) {
-  const i = tagline.lastIndexOf(', ');
-  return i === -1 ? [tagline, ''] : [tagline.slice(0, i + 2), tagline.slice(i + 2)];
-}
-
-/** DevTools "Computed" box-model diagram. */
-function boxModel(x, y) {
-  const label = (lx, ly, s) => `<text x="${lx}" y="${ly}" class="mono" font-size="9" fill="${color.muted}">${s}</text>`;
-  const val = (cx, cy, s) => `<text x="${cx}" y="${cy}" text-anchor="middle" class="mono" font-size="9" fill="${color.text}">${s}</text>`;
-  return [
-    `<rect x="${x}" y="${y}" width="212" height="140" rx="2" fill="rgba(246,178,107,0.08)" stroke="rgba(246,178,107,0.45)" stroke-dasharray="3 2"/>`,
-    label(x + 6, y + 12, 'margin'),
-    val(x + 106, y + 12, '8'),
-    `<rect x="${x + 18}" y="${y + 20}" width="176" height="100" rx="2" fill="rgba(255,221,128,0.06)" stroke="rgba(255,221,128,0.35)"/>`,
-    label(x + 24, y + 32, 'border'),
-    val(x + 106, y + 32, '–'),
-    `<rect x="${x + 34}" y="${y + 40}" width="144" height="60" rx="2" fill="${color.hlPadding}" stroke="rgba(147,196,125,0.45)"/>`,
-    label(x + 40, y + 52, 'padding'),
-    val(x + 106, y + 52, '8'),
-    `<rect x="${x + 62}" y="${y + 58}" width="88" height="26" rx="2" fill="${color.hlContent}" stroke="${color.accent}"/>`,
-    val(x + 106, y + 75, '392×54'),
-  ].join('\n');
-}
-
 // ------------------------------------------------------------- chips
 
 const GLYPHS = {
@@ -160,19 +27,6 @@ export function socialChip(kind, label) {
     `<text x="38" y="22.5" class="mono" font-size="13" fill="${color.text}" textLength="${textW}" lengthAdjust="spacingAndGlyphs">${esc(label)}</text>`,
     // external-link arrow
     `<path d="M${W - 21} 21 l6 -6 M${W - 19.5} 15 h4.5 v4.5" fill="none" stroke="${color.accent}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>`,
-  ].join('\n');
-  return svgDoc({ width: W, height: H, title: label, body });
-}
-
-/** Tech chip: coloured marker + monospace label. */
-export function techChip(label, marker) {
-  const H = 32;
-  const textW = Math.ceil(label.length * 7.6);
-  const W = 12 + 8 + 10 + textW + 14;
-  const body = [
-    `<rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="6" fill="${color.panel}" stroke="${color.border}"/>`,
-    `<rect x="12" y="12" width="8" height="8" rx="2" fill="${marker}"/>`,
-    `<text x="30" y="20.5" class="mono" font-size="12.5" fill="${color.text}" textLength="${textW}" lengthAdjust="spacingAndGlyphs">${esc(label)}</text>`,
   ].join('\n');
   return svgDoc({ width: W, height: H, title: label, body });
 }
@@ -214,7 +68,7 @@ export function stackTile(item, icons, index = 0) {
     `<g transform="translate(30 22) scale(1.1667)">${glyph}</g>`,
     `</g>`,
     `<text x="${W / 2}" y="89" text-anchor="middle" class="mono" font-size="11" fill="${color.text}">${esc(item.label)}</text>`,
-    item.learning ? `<text x="${W / 2}" y="101" text-anchor="middle" class="mono" font-size="8.5" fill="${color.dim}">learning</text>` : '',
+    item.learning && item.tag !== false ? `<text x="${W / 2}" y="101" text-anchor="middle" class="mono" font-size="8.5" fill="${color.dim}">learning</text>` : '',
   ].join('\n');
   return svgDoc({ width: W, height: H, title: `${item.label}${item.learning ? ' (learning)' : ''}`, css, body });
 }

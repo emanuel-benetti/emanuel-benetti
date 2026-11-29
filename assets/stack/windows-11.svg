@@ -6,8 +6,8 @@
 .mono{font-family:ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace}
 @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes gl{0%,100%{opacity:.18;transform:scaleX(.55)}50%{opacity:.85;transform:scaleX(1)}}
-.fl{animation:fl 3.2s ease-in-out -2.24s infinite}
-.gl{transform-box:fill-box;transform-origin:center;animation:gl 3.2s ease-in-out -2.24s infinite}
+.fl{animation:fl 3.2s ease-in-out -2.52s infinite}
+.gl{transform-box:fill-box;transform-origin:center;animation:gl 3.2s ease-in-out -2.52s infinite}
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}
 </style>
 <defs><filter id="b" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="2.2"/></filter></defs>
