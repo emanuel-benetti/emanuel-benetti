@@ -396,6 +396,7 @@
 <rect x="779" y="110" width="11" height="11" rx="2" fill="#222529"/>
 <rect x="779" y="124" width="11" height="11" rx="2" fill="#222529"/>
 <rect x="779" y="138" width="11" height="11" rx="2" fill="#222529"/>
+<rect x="779" y="152" width="11" height="11" rx="2" fill="#222529"/>
 <circle cx="56.5" cy="129.5" r="1.5" fill="#aeb6c2"/>
 <circle cx="56.5" cy="143.5" r="1.5" fill="#aeb6c2"/>
 <circle cx="56.5" cy="157.5" r="1.5" fill="#aeb6c2"/>
@@ -586,6 +587,7 @@
 <circle cx="770.5" cy="157.5" r="1.5" fill="#aeb6c2"/>
 <circle cx="770.5" cy="171.5" r="1.5" fill="#aeb6c2"/>
 <circle cx="784.5" cy="143.5" r="1.5" fill="#aeb6c2"/>
+<circle cx="784.5" cy="157.5" r="1.5" fill="#aeb6c2"/>
 <path d="M46.5 94.5 V181.5 H794.5 M46.5 77.5 H794.5 V164.5 M63.5 94.5 H91.5 M161.5 94.5 H231.5 M273.5 94.5 H315.5 M371.5 94.5 H427.5 M483.5 94.5 H539.5 M595.5 94.5 H623.5 M665.5 94.5 H707.5 M91.5 108.5 H161.5 M189.5 108.5 H217.5 M245.5 108.5 H301.5 M343.5 108.5 H399.5 M455.5 108.5 H525.5 M553.5 108.5 H581.5 M637.5 108.5 H665.5 M721.5 108.5 H763.5 M63.5 122.5 H119.5 M161.5 122.5 H203.5 M245.5 122.5 H273.5 M301.5 122.5 H343.5 M385.5 122.5 H441.5 M483.5 122.5 H539.5 M581.5 122.5 H637.5 M133.5 136.5 H161.5 M189.5 136.5 H231.5 M273.5 136.5 H315.5 M343.5 136.5 H371.5 M427.5 136.5 H483.5 M539.5 136.5 H595.5 M651.5 136.5 H679.5 M707.5 136.5 H749.5 M63.5 150.5 H105.5 M161.5 150.5 H231.5 M287.5 150.5 H357.5 M427.5 150.5 H455.5 M525.5 150.5 H595.5 M637.5 150.5 H679.5 M77.5 164.5 H133.5 M175.5 164.5 H217.5 M245.5 164.5 H287.5 M343.5 164.5 H427.5 M469.5 164.5 H539.5 M567.5 164.5 H595.5 M637.5 164.5 H721.5" fill="none" stroke="#4c9aff" stroke-opacity="0.75" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 <g clip-path="url(#board)">
 <g class="mv m0" transform="translate(581.5 129.5)"><g class=""><path class="sa" d="M-5.5 5.5 V0 A5.5 5.5 0 0 1 5.5 0 V5.5 L3.63 3.63 L1.82 5.5 L0 3.63 L-1.82 5.5 L-3.63 3.63 Z" fill="#ff6b6b"/><path class="sb" d="M-5.5 4.51 V0 A5.5 5.5 0 0 1 5.5 0 V4.51 L4.51 5.5 L2.75 3.85 L0.88 5.5 L-0.88 3.85 L-2.75 5.5 L-4.51 3.85 Z" fill="#ff6b6b"/></g><ellipse cx="-2.09" cy="-0.82" rx="1.65" ry="1.98" fill="#f4f6fb"/><ellipse cx="2.09" cy="-0.82" rx="1.65" ry="1.98" fill="#f4f6fb"/><g class="gd g0" transform="translate(-0.77 0)"><circle cx="-2.09" cy="-0.82" r="0.88" fill="#1b2550"/><circle cx="2.09" cy="-0.82" r="0.88" fill="#1b2550"/></g><g class="fr"><g class=""><path class="sa" d="M-5.5 5.5 V0 A5.5 5.5 0 0 1 5.5 0 V5.5 L3.63 3.63 L1.82 5.5 L0 3.63 L-1.82 5.5 L-3.63 3.63 Z" fill="#2a52c9"/><path class="sb" d="M-5.5 4.51 V0 A5.5 5.5 0 0 1 5.5 0 V4.51 L4.51 5.5 L2.75 3.85 L0.88 5.5 L-0.88 3.85 L-2.75 5.5 L-4.51 3.85 Z" fill="#2a52c9"/></g><circle cx="-2.09" cy="-0.82" r="0.83" fill="#ffd9e3"/><circle cx="2.09" cy="-0.82" r="0.83" fill="#ffd9e3"/><path d="M-3.3 2.48 l1.65 -1.1 l1.65 1.1 l1.65 -1.1 l1.65 1.1" fill="none" stroke="#ffd9e3" stroke-width="0.9"/></g></g>
@@ -600,5 +602,5 @@
 <text x="34" y="202" class="mono" font-size="10" fill="#5f6570">day</text>
 <rect x="66" y="193" width="10" height="10" rx="2" fill="#3282e0"/>
 <text x="82" y="202" class="mono" font-size="10" fill="#5f6570">contribution day</text>
-<text x="820" y="202" text-anchor="end" class="mono" font-size="10" fill="#5f6570">as of 2026-12-10 · still frame</text>
+<text x="820" y="202" text-anchor="end" class="mono" font-size="10" fill="#5f6570">as of 2026-12-11 · still frame</text>
 </svg>
