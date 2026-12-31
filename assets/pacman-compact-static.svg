@@ -177,6 +177,7 @@
 <rect x="345" y="97" width="12" height="12" rx="2" fill="#222529"/>
 <rect x="345" y="112" width="12" height="12" rx="2" fill="#222529"/>
 <rect x="345" y="127" width="12" height="12" rx="2" fill="#222529"/>
+<rect x="345" y="142" width="12" height="12" rx="2" fill="#222529"/>
 <circle cx="36" cy="133" r="1.5" fill="#aeb6c2"/>
 <circle cx="36" cy="148" r="1.5" fill="#aeb6c2"/>
 <circle cx="36" cy="163" r="1.5" fill="#aeb6c2"/>
@@ -253,6 +254,7 @@
 <circle cx="336" cy="148" r="1.5" fill="#aeb6c2"/>
 <circle cx="336" cy="163" r="1.5" fill="#aeb6c2"/>
 <circle cx="336" cy="178" r="1.5" fill="#aeb6c2"/>
+<circle cx="351" cy="148" r="1.5" fill="#aeb6c2"/>
 <path d="M25.5 95.5 V188.5 H361.5 M25.5 77.5 H361.5 V170.5 M43.5 95.5 H73.5 M148.5 95.5 H223.5 M268.5 95.5 H313.5 M58.5 110.5 H118.5 M178.5 110.5 H253.5 M283.5 110.5 H343.5 M43.5 125.5 H118.5 M178.5 125.5 H268.5 M148.5 140.5 H208.5 M268.5 140.5 H343.5 M43.5 155.5 H118.5 M148.5 155.5 H223.5 M58.5 170.5 H118.5 M163.5 170.5 H208.5 M238.5 170.5 H268.5 M313.5 170.5 H343.5" fill="none" stroke="#4c9aff" stroke-opacity="0.75" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 <g clip-path="url(#board)">
 <g class="mv m0" transform="translate(298.5 133)"><g class=""><path class="sa" d="M-6 6 V0 A6 6 0 0 1 6 0 V6 L3.96 3.96 L1.98 6 L0 3.96 L-1.98 6 L-3.96 3.96 Z" fill="#ff6b6b"/><path class="sb" d="M-6 4.92 V0 A6 6 0 0 1 6 0 V4.92 L4.92 6 L3 4.2 L0.96 6 L-0.96 4.2 L-3 6 L-4.92 4.2 Z" fill="#ff6b6b"/></g><ellipse cx="-2.28" cy="-0.9" rx="1.8" ry="2.16" fill="#f4f6fb"/><ellipse cx="2.28" cy="-0.9" rx="1.8" ry="2.16" fill="#f4f6fb"/><g class="gd g0" transform="translate(-0.84 0)"><circle cx="-2.28" cy="-0.9" r="0.96" fill="#1b2550"/><circle cx="2.28" cy="-0.9" r="0.96" fill="#1b2550"/></g><g class="fr"><g class=""><path class="sa" d="M-6 6 V0 A6 6 0 0 1 6 0 V6 L3.96 3.96 L1.98 6 L0 3.96 L-1.98 6 L-3.96 3.96 Z" fill="#2a52c9"/><path class="sb" d="M-6 4.92 V0 A6 6 0 0 1 6 0 V4.92 L4.92 6 L3 4.2 L0.96 6 L-0.96 4.2 L-3 6 L-4.92 4.2 Z" fill="#2a52c9"/></g><circle cx="-2.28" cy="-0.9" r="0.9" fill="#ffd9e3"/><circle cx="2.28" cy="-0.9" r="0.9" fill="#ffd9e3"/><path d="M-3.5999999999999996 2.7 l1.8 -1.2 l1.8 1.2 l1.8 -1.2 l1.8 1.2" fill="none" stroke="#ffd9e3" stroke-width="0.9"/></g></g>
